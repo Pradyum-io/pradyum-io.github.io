@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pradyumna — ai agents &amp; workflow automation</title>
+  <meta name="description" content="building ai agents, smart automations &amp; tools that run themselves." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- OpenGraph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pradyum-io.github.io/" />
+  <meta property="og:title" content="pradyumna — ai agents &amp; workflow automation" />
+  <meta property="og:description" content="minimalist dark-mode home for ai agents, shipped workflows &amp; web craft." />
+  <meta property="og:image" content="https://pradyum-io.github.io/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="pradyumna — ai agents &amp; workflow automation" />
+  <meta name="twitter:description" content="building ai agents, smart automations &amp; tools that run themselves." />
+  <meta name="twitter:image" content="https://pradyum-io.github.io/og-card.png" />
+
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181b;
+      --border: #27272a;
+      --border-hover: #3f3f46;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 80% 10%, rgba(34, 197, 94, 0.11), transparent 42%),
+        radial-gradient(circle at 12% 75%, rgba(56, 189, 248, 0.05), transparent 40%),
+        radial-gradient(#27272a 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 22px 84px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(17, 17, 20, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 52px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #27272a; }
+    .dot:last-child { background: #3f3f46; }
+
+    .path {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.75);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.88); }
+    }
+
+    /* Hero */
+    .hero { margin-bottom: 52px; }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 4.2rem);
+      font-weight: 750;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    h1 .accent { color: var(--accent); }
+
+    .lead {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: var(--accent-soft);
+      color: #dcfce7;
+    }
+
+    .btn-primary:hover {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.18);
+    }
+
+    /* Section header */
+    .sec-title {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--subtle);
+      letter-spacing: 0.4px;
+      margin-bottom: 16px;
+    }
+
+    section { margin-bottom: 52px; }
+
+    /* Interactive Terminal */
+    .terminal {
+      background: rgba(17, 17, 20, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .term-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid #1f1f23;
+      color: var(--subtle);
+      font-size: 11.5px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .chip:hover { border-color: var(--accent); color: var(--text); }
+
+    .term-body {
+      padding: 16px;
+      min-height: 150px;
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .term-line { color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+    .term-line .cmd { color: var(--text); }
+    .term-line .ok { color: var(--accent); }
+
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-top: 1px solid #1f1f23;
+      background: #0d0d10;
+    }
+
+    .prompt { color: var(--accent); user-select: none; }
+
+    #term-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    /* Projects grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: rgba(17, 17, 20, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .card.featured {
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .card.featured:hover {
+      border-color: rgba(34, 197, 94, 0.7);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+
+    .badge.green {
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      background: var(--accent-soft);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--subtle);
+    }
+
+    .card-links { display: flex; gap: 12px; }
+    .card-links a:hover { color: var(--accent); }
+
+    /* Focus list */
+    .focus-list {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(17, 17, 20, 0.85);
+      overflow: hidden;
+    }
+
+    .focus-row {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 12px;
+      padding: 15px 20px;
+      border-bottom: 1px solid #1f1f23;
+      font-size: 0.93rem;
+    }
+
+    .focus-row:last-child { border-bottom: none; }
+    .focus-k { font-family: var(--mono); color: var(--text); font-size: 12.5px; }
+    .focus-v { color: var(--muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #1f1f23;
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 600px) {
+      .focus-row { grid-template-columns: 1fr; gap: 4px; }
+      .wrap { padding-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="dots" aria-hidden="true">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <span class="path">pradyum-io ~ /home</span>
+      </div>
+      <div class="status"><span class="pulse" aria-hidden="true"></span>online · shipping</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">&gt;_ autonomous systems &amp; workflows</div>
+      <h1>pradyumna<span class="accent">.</span></h1>
+      <p class="lead">
+        building ai agents, smart automations &amp; tools that run themselves. if it's repetitive, automate it.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/Pradyum-io/agent-loop" target="_blank" rel="noopener">
+          &gt;_ agent-loop
+        </a>
+        <a class="btn" href="https://github.com/Pradyum-io" target="_blank" rel="noopener">
+          github / Pradyum-io
+        </a>
+        <a class="btn" href="mailto:pradyumnanimbalkar01@gmail.com">
+          pradyumnanimbalkar01@gmail.com
+        </a>
+      </div>
+    </section>
+
+    <section aria-label="interactive terminal">
+      <div class="sec-title">// interactive shell</div>
+      <div class="terminal">
+        <div class="term-head">
+          <span>pradyum@box:~</span>
+          <div class="chips">
+            <button class="chip" data-cmd="whoami">whoami</button>
+            <button class="chip" data-cmd="ls">ls</button>
+            <button class="chip" data-cmd="stack">stack</button>
+            <button class="chip" data-cmd="ethos">ethos</button>
+            <button class="chip" data-cmd="contact">contact</button>
+          </div>
+        </div>
+        <div class="term-body" id="term-body">
+          <div class="term-line"><span class="ok">welcome.</span> type <span class="cmd">help</span> or click a command above.</div>
+        </div>
+        <form class="term-input-row" id="term-form">
+          <span class="prompt">$</span>
+          <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="try: whoami, ls, stack, contact..." aria-label="terminal command" />
+        </form>
+      </div>
+    </section>
+
+    <section aria-label="selected work">
+      <div class="sec-title">// selected work</div>
+      <div class="grid">
+        <article class="card featured">
+          <div>
+            <div class="card-top">
+              <h3>agent-loop</h3>
+              <span class="badge green">featured · python</span>
+            </div>
+            <p>lightweight, zero-dependency python runtime for autonomous ai agents, typed @tool schemas &amp; bounded tool-calling loops.</p>
+          </div>
+          <div class="card-foot">
+            <span>python · stdlib · cli</span>
+            <div class="card-links">
+              <a href="https://github.com/Pradyum-io/agent-loop" target="_blank" rel="noopener">code →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>primecoreinfo</h3>
+              <span class="badge">live · web</span>
+            </div>
+            <p>it &amp; cloud transformation web platform — static-first architecture, glassmorphism ui &amp; zero-db build pipeline.</p>
+          </div>
+          <div class="card-foot">
+            <span>html · css · python</span>
+            <div class="card-links">
+              <a href="https://pradyum-io.github.io/PrimeInfo/" target="_blank" rel="noopener">live ↗</a>
+              <a href="https://github.com/Pradyum-io/PrimeInfo" target="_blank" rel="noopener">code →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>aniket-portfolio</h3>
+              <span class="badge">flutter web</span>
+            </div>
+            <p>cross-platform developer portfolio engineered in flutter &amp; dart with responsive layouts and smooth transitions.</p>
+          </div>
+          <div class="card-foot">
+            <span>flutter · dart</span>
+            <div class="card-links">
+              <a href="https://github.com/Pradyum-io/aniket-portfolio" target="_blank" rel="noopener">code →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h3>avishkar-portfolio</h3>
+              <span class="badge">vanilla web</span>
+            </div>
+            <p>minimal, zero-framework developer portfolio crafted with pure html, modern css &amp; lightweight javascript.</p>
+          </div>
+          <div class="card-foot">
+            <span>html · css · js</span>
+            <div class="card-links">
+              <a href="https://github.com/Pradyum-io/avishkar-portfolio" target="_blank" rel="noopener">code →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="what i build">
+      <div class="sec-title">// what i'm into</div>
+      <div class="focus-list">
+        <div class="focus-row">
+          <div class="focus-k">ai agents</div>
+          <div class="focus-v">autonomous outreach, tool-calling loops, structured traces &amp; multi-step ops agents.</div>
+        </div>
+        <div class="focus-row">
+          <div class="focus-k">automation</div>
+          <div class="focus-v">python pipelines, cli engines &amp; compressing repetitive workflows into a single command.</div>
+        </div>
+        <div class="focus-row">
+          <div class="focus-k">interfaces</div>
+          <div class="focus-v">fast, dark-mode-first web experiences when a system deserves a clean face.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>automate &gt; repeat</span>
+      <div>
+        <a href="https://github.com/Pradyum-io" target="_blank" rel="noopener">github</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:pradyumnanimbalkar01@gmail.com">email</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const body = document.getElementById("term-body");
+    const form = document.getElementById("term-form");
+    const input = document.getElementById("term-input");
+
+    const COMMANDS = {
+      help: "available: whoami, ls, stack, ethos, contact, clear",
+      whoami: "pradyumna — builder focused on ai agents, autonomous workflows & clean systems.",
+      ls: "agent-loop/   primecoreinfo/   aniket-portfolio/   avishkar-portfolio/   [stealth-agents/]",
+      stack: "python · typescript · llms & tool-calling · automation · flutter · html/css/js · git & cli",
+      ethos: "automate > repeat. ship fast, keep interfaces quiet, let agents do the heavy lifting.",
+      contact: "email: pradyumnanimbalkar01@gmail.com  |  github: github.com/Pradyum-io",
+    };
+
+    function run(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      if (cmd === "clear") {
+        body.innerHTML = "";
+        return;
+      }
+      const echo = document.createElement("div");
+      echo.className = "term-line";
+      echo.innerHTML = `<span class="ok">$</span> <span class="cmd"></span>`;
+      echo.querySelector(".cmd").textContent = cmd;
+      body.appendChild(echo);
+
+      const out = document.createElement("div");
+      out.className = "term-line";
+      out.textContent = COMMANDS[cmd] || `command not found: ${cmd} (try 'help')`;
+      body.appendChild(out);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      run(input.value);
+      input.value = "";
+    });
+
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => run(btn.dataset.cmd));
+    });
+  </script>
+</body>
+</html>
