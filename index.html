@@ -119,6 +119,124 @@
       50% { opacity: 0.35; transform: scale(0.88); }
     }
 
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kbd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .kbd-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    body.no-grid {
+      background-image:
+        radial-gradient(circle at 80% 10%, rgba(34, 197, 94, 0.11), transparent 42%),
+        radial-gradient(circle at 12% 75%, rgba(56, 189, 248, 0.05), transparent 40%);
+    }
+
+    /* Command Palette Modal */
+    .cmdk-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 16px 16px;
+      z-index: 100;
+    }
+
+    .cmdk-backdrop.open { display: flex; }
+
+    .cmdk-modal {
+      width: 100%;
+      max-width: 520px;
+      background: #111114;
+      border: 1px solid #3f3f46;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      font-family: var(--mono);
+    }
+
+    .cmdk-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #27272a;
+    }
+
+    #cmdk-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13.5px;
+    }
+
+    .cmdk-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .cmdk-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .cmdk-item.active, .cmdk-item:hover {
+      background: #18181b;
+      color: var(--text);
+    }
+
+    .cmdk-item.active .cmdk-hint { color: var(--accent); }
+    .cmdk-hint { font-size: 11px; color: var(--subtle); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #111114;
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #dcfce7;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.18s, transform 0.18s;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
     /* Hero */
     .hero { margin-bottom: 52px; }
 
@@ -420,7 +538,10 @@
         </div>
         <span class="path">pradyum-io ~ /home</span>
       </div>
-      <div class="status"><span class="pulse" aria-hidden="true"></span>online · shipping</div>
+      <div class="topbar-right">
+        <button class="kbd-btn" id="cmdk-trigger" type="button" title="Open Command Palette">⌘K</button>
+        <div class="status"><span class="pulse" aria-hidden="true"></span>online · shipping</div>
+      </div>
     </header>
 
     <section class="hero">
@@ -455,9 +576,9 @@
           <div class="chips">
             <button class="chip" data-cmd="agent-loop" style="border-color: rgba(34,197,94,0.45); color: #86efac;">agent-loop</button>
             <button class="chip" data-cmd="flow-runner" style="border-color: rgba(34,197,94,0.35); color: #86efac;">flow-runner</button>
+            <button class="chip" data-cmd="prompt-eval" style="border-color: rgba(34,197,94,0.35); color: #86efac;">prompt-eval</button>
+            <button class="chip" data-cmd="card">curl /card</button>
             <button class="chip" data-cmd="whoami">whoami</button>
-            <button class="chip" data-cmd="ls">ls</button>
-            <button class="chip" data-cmd="stack">stack</button>
             <button class="chip" data-cmd="contact">contact</button>
           </div>
         </div>
@@ -502,6 +623,22 @@
             <span class="meta">python · yaml · cli</span>
             <div class="card-links">
               <a href="https://github.com/Pradyum-io/flow-runner" target="_blank" rel="noopener">code →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card featured" data-repo="prompt-eval">
+          <div>
+            <div class="card-top">
+              <h3>prompt-eval</h3>
+              <span class="badge green">v0.1.0 · llm evals</span>
+            </div>
+            <p>zero-dependency python CLI to test &amp; score LLM prompts against YAML assertion suites in CI with JSON reports.</p>
+          </div>
+          <div class="card-foot">
+            <span class="meta">python · evals · cli</span>
+            <div class="card-links">
+              <a href="https://github.com/Pradyum-io/prompt-eval" target="_blank" rel="noopener">code →</a>
             </div>
           </div>
         </article>
@@ -576,7 +713,7 @@
     </section>
 
     <footer>
-      <span>automate &gt; repeat</span>
+      <span>automate &gt; repeat · <code style="color:#a1a1aa">curl -sL pradyum-io.github.io/card</code></span>
       <div>
         <a href="https://github.com/Pradyum-io" target="_blank" rel="noopener">github</a>
         &nbsp;·&nbsp;
@@ -585,18 +722,31 @@
     </footer>
   </main>
 
+  <div class="cmdk-backdrop" id="cmdk-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmdk-modal">
+      <div class="cmdk-input-wrap">
+        <span class="prompt">&gt;_</span>
+        <input id="cmdk-input" type="text" placeholder="type a command or jump to a repo..." autocomplete="off" />
+        <span class="cmdk-hint">esc</span>
+      </div>
+      <div class="cmdk-list" id="cmdk-list"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
   <script>
     const body = document.getElementById("term-body");
     const form = document.getElementById("term-form");
     const input = document.getElementById("term-input");
 
     const COMMANDS = {
-      help: "available: agent-loop, flow-runner, whoami, ls, stack, ethos, contact, clear",
+      help: "available: agent-loop, flow-runner, prompt-eval, card, whoami, ls, stack, ethos, contact, clear",
       whoami: "pradyumna — builder focused on ai agents, autonomous workflows & clean systems.",
-      ls: "agent-loop/   flow-runner/   primecoreinfo/   aniket-portfolio/   avishkar-portfolio/   [stealth-agents/]",
+      ls: "agent-loop/   flow-runner/   prompt-eval/   primecoreinfo/   aniket-portfolio/   avishkar-portfolio/",
       stack: "python · typescript · llms & tool-calling · automation · flutter · html/css/js · git & cli",
       ethos: "automate > repeat. ship fast, keep interfaces quiet, let agents do the heavy lifting.",
       contact: "email: pradyumnanimbalkar01@gmail.com  |  github: github.com/Pradyum-io",
+      card: "run in your terminal:  curl -sL pradyum-io.github.io/card",
     };
 
     function appendLine(html) {
@@ -644,6 +794,23 @@
       });
     }
 
+    function runEvalSim() {
+      if (simRunning) return;
+      simRunning = true;
+      const frames = [
+        `<span class="ok">&gt;_ prompt-eval run suite.yml</span> <span style="color:#71717a">(yaml assertions · 0 deps)</span>`,
+        `  [<span class="ok">PASS</span>] <span class="cmd">json-status-check</span> (0.04ms) — is_json=ok, contains:ok=ok`,
+        `  [<span class="ok">PASS</span>] <span class="cmd">no-filler-summary</span> (0.02ms) — not_contains:delve=ok, max_chars=ok`,
+        `  <span class="ok">score: 2/2 (100.0%)</span> · ready to ship`,
+      ];
+      frames.forEach((line, i) => {
+        setTimeout(() => {
+          appendLine(line);
+          if (i === frames.length - 1) simRunning = false;
+        }, i * 360);
+      });
+    }
+
     function run(raw) {
       const cmd = raw.trim().toLowerCase();
       if (!cmd) return;
@@ -665,6 +832,10 @@
         runFlowSim();
         return;
       }
+      if (cmd === "prompt-eval" || cmd === "prompt-eval demo") {
+        runEvalSim();
+        return;
+      }
 
       const out = document.createElement("div");
       out.className = "term-line";
@@ -672,6 +843,75 @@
       body.appendChild(out);
       body.scrollTop = body.scrollHeight;
     }
+
+    // ⌘K / Ctrl+K Command Palette
+    const backdrop = document.getElementById("cmdk-backdrop");
+    const cmdkInput = document.getElementById("cmdk-input");
+    const cmdkList = document.getElementById("cmdk-list");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    const PALETTE_ACTIONS = [
+      { label: "run agent-loop simulator", hint: "shell", act: () => run("agent-loop") },
+      { label: "run flow-runner simulator", hint: "shell", act: () => run("flow-runner") },
+      { label: "run prompt-eval simulator", hint: "shell", act: () => run("prompt-eval") },
+      { label: "copy curl business card", hint: "curl -sL …/card", act: () => { navigator.clipboard?.writeText("curl -sL pradyum-io.github.io/card"); showToast("copied: curl -sL pradyum-io.github.io/card"); } },
+      { label: "copy email address", hint: "gmail", act: () => { navigator.clipboard?.writeText("pradyumnanimbalkar01@gmail.com"); showToast("copied email"); } },
+      { label: "open agent-loop on github", hint: "repo ↗", act: () => window.open("https://github.com/Pradyum-io/agent-loop", "_blank") },
+      { label: "open flow-runner on github", hint: "repo ↗", act: () => window.open("https://github.com/Pradyum-io/flow-runner", "_blank") },
+      { label: "open prompt-eval on github", hint: "repo ↗", act: () => window.open("https://github.com/Pradyum-io/prompt-eval", "_blank") },
+      { label: "open @Pradyum-io profile", hint: "github ↗", act: () => window.open("https://github.com/Pradyum-io", "_blank") },
+      { label: "toggle dot-grid background", hint: "theme", act: () => { document.body.classList.toggle("no-grid"); showToast("toggled grid"); } },
+    ];
+
+    let activeIdx = 0;
+    let filtered = [...PALETTE_ACTIONS];
+
+    function renderPalette() {
+      const q = cmdkInput.value.trim().toLowerCase();
+      filtered = PALETTE_ACTIONS.filter((a) => a.label.includes(q) || a.hint.includes(q));
+      activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
+      cmdkList.innerHTML = "";
+      filtered.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "cmdk-item" + (idx === activeIdx ? " active" : "");
+        div.innerHTML = `<span>${item.label}</span><span class="cmdk-hint">${item.hint}</span>`;
+        div.addEventListener("click", () => { closePalette(); item.act(); });
+        cmdkList.appendChild(div);
+      });
+    }
+
+    function openPalette() {
+      backdrop.classList.add("open");
+      cmdkInput.value = "";
+      activeIdx = 0;
+      renderPalette();
+      setTimeout(() => cmdkInput.focus(), 10);
+    }
+
+    function closePalette() {
+      backdrop.classList.remove("open");
+    }
+
+    document.getElementById("cmdk-trigger").addEventListener("click", openPalette);
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closePalette(); });
+    cmdkInput.addEventListener("input", () => { activeIdx = 0; renderPalette(); });
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        backdrop.classList.contains("open") ? closePalette() : openPalette();
+      } else if (backdrop.classList.contains("open")) {
+        if (e.key === "Escape") closePalette();
+        else if (e.key === "ArrowDown") { e.preventDefault(); activeIdx = (activeIdx + 1) % Math.max(1, filtered.length); renderPalette(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); activeIdx = (activeIdx - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length); renderPalette(); }
+        else if (e.key === "Enter" && filtered[activeIdx]) { e.preventDefault(); const fn = filtered[activeIdx].act; closePalette(); fn(); }
+      }
+    });
 
     // Live GitHub API sync for public repos (graceful fallback to static cards)
     (async function syncGitHubRepos() {
