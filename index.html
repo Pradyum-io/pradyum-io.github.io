@@ -454,10 +454,10 @@
           <span>pradyum@box:~</span>
           <div class="chips">
             <button class="chip" data-cmd="agent-loop" style="border-color: rgba(34,197,94,0.45); color: #86efac;">agent-loop</button>
+            <button class="chip" data-cmd="flow-runner" style="border-color: rgba(34,197,94,0.35); color: #86efac;">flow-runner</button>
             <button class="chip" data-cmd="whoami">whoami</button>
             <button class="chip" data-cmd="ls">ls</button>
             <button class="chip" data-cmd="stack">stack</button>
-            <button class="chip" data-cmd="ethos">ethos</button>
             <button class="chip" data-cmd="contact">contact</button>
           </div>
         </div>
@@ -472,25 +472,41 @@
     </section>
 
     <section aria-label="selected work">
-      <div class="sec-title">// selected work</div>
-      <div class="grid">
-        <article class="card featured">
+      <div class="sec-title" id="work-heading">// selected work</div>
+      <div class="grid" id="repo-grid">
+        <article class="card featured" data-repo="agent-loop">
           <div>
             <div class="card-top">
               <h3>agent-loop</h3>
-              <span class="badge green">featured · python</span>
+              <span class="badge green">v0.1.0 · python</span>
             </div>
             <p>lightweight, zero-dependency python runtime for autonomous ai agents, typed @tool schemas &amp; bounded tool-calling loops.</p>
           </div>
           <div class="card-foot">
-            <span>python · stdlib · cli</span>
+            <span class="meta">python · stdlib · cli</span>
             <div class="card-links">
               <a href="https://github.com/Pradyum-io/agent-loop" target="_blank" rel="noopener">code →</a>
             </div>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card featured" data-repo="flow-runner">
+          <div>
+            <div class="card-top">
+              <h3>flow-runner</h3>
+              <span class="badge green">v0.1.0 · yaml cli</span>
+            </div>
+            <p>zero-dependency YAML workflow automation CLI — chain shell, http &amp; template steps with interpolation, retries &amp; JSONL logs.</p>
+          </div>
+          <div class="card-foot">
+            <span class="meta">python · yaml · cli</span>
+            <div class="card-links">
+              <a href="https://github.com/Pradyum-io/flow-runner" target="_blank" rel="noopener">code →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-repo="PrimeInfo">
           <div>
             <div class="card-top">
               <h3>primecoreinfo</h3>
@@ -499,7 +515,7 @@
             <p>it &amp; cloud transformation web platform — static-first architecture, glassmorphism ui &amp; zero-db build pipeline.</p>
           </div>
           <div class="card-foot">
-            <span>html · css · python</span>
+            <span class="meta">html · css · python</span>
             <div class="card-links">
               <a href="https://pradyum-io.github.io/PrimeInfo/" target="_blank" rel="noopener">live ↗</a>
               <a href="https://github.com/Pradyum-io/PrimeInfo" target="_blank" rel="noopener">code →</a>
@@ -507,7 +523,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-repo="aniket-portfolio">
           <div>
             <div class="card-top">
               <h3>aniket-portfolio</h3>
@@ -516,14 +532,14 @@
             <p>cross-platform developer portfolio engineered in flutter &amp; dart with responsive layouts and smooth transitions.</p>
           </div>
           <div class="card-foot">
-            <span>flutter · dart</span>
+            <span class="meta">flutter · dart</span>
             <div class="card-links">
               <a href="https://github.com/Pradyum-io/aniket-portfolio" target="_blank" rel="noopener">code →</a>
             </div>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-repo="avishkar-portfolio">
           <div>
             <div class="card-top">
               <h3>avishkar-portfolio</h3>
@@ -532,7 +548,7 @@
             <p>minimal, zero-framework developer portfolio crafted with pure html, modern css &amp; lightweight javascript.</p>
           </div>
           <div class="card-foot">
-            <span>html · css · js</span>
+            <span class="meta">html · css · js</span>
             <div class="card-links">
               <a href="https://github.com/Pradyum-io/avishkar-portfolio" target="_blank" rel="noopener">code →</a>
             </div>
@@ -575,9 +591,9 @@
     const input = document.getElementById("term-input");
 
     const COMMANDS = {
-      help: "available: agent-loop, whoami, ls, stack, ethos, contact, clear",
+      help: "available: agent-loop, flow-runner, whoami, ls, stack, ethos, contact, clear",
       whoami: "pradyumna — builder focused on ai agents, autonomous workflows & clean systems.",
-      ls: "agent-loop/   primecoreinfo/   aniket-portfolio/   avishkar-portfolio/   [stealth-agents/]",
+      ls: "agent-loop/   flow-runner/   primecoreinfo/   aniket-portfolio/   avishkar-portfolio/   [stealth-agents/]",
       stack: "python · typescript · llms & tool-calling · automation · flutter · html/css/js · git & cli",
       ethos: "automate > repeat. ship fast, keep interfaces quiet, let agents do the heavy lifting.",
       contact: "email: pradyumnanimbalkar01@gmail.com  |  github: github.com/Pradyum-io",
@@ -606,7 +622,25 @@
         setTimeout(() => {
           appendLine(line);
           if (i === frames.length - 1) simRunning = false;
-        }, i * 380);
+        }, i * 360);
+      });
+    }
+
+    function runFlowSim() {
+      if (simRunning) return;
+      simRunning = true;
+      const now = new Date().toISOString().slice(0, 19) + "Z";
+      const frames = [
+        `<span class="ok">&gt;_ flow-runner run pipeline.yml</span> <span style="color:#71717a">(yaml · 0 deps)</span>`,
+        `  [ok] <span class="cmd">timestamp</span> (shell, 12ms) → <span class="ok">${now}</span>`,
+        `  [ok] <span class="cmd">health</span> (http, 28ms) → <span class="ok">agent-loop healthy</span>`,
+        `  [ok] <span class="cmd">summary</span> (template, 0.1ms) → <span class="ok">brief written · status: ok</span>`,
+      ];
+      frames.forEach((line, i) => {
+        setTimeout(() => {
+          appendLine(line);
+          if (i === frames.length - 1) simRunning = false;
+        }, i * 360);
       });
     }
 
@@ -627,6 +661,10 @@
         runAgentSim();
         return;
       }
+      if (cmd === "flow-runner" || cmd === "flow-runner demo") {
+        runFlowSim();
+        return;
+      }
 
       const out = document.createElement("div");
       out.className = "term-line";
@@ -634,6 +672,39 @@
       body.appendChild(out);
       body.scrollTop = body.scrollHeight;
     }
+
+    // Live GitHub API sync for public repos (graceful fallback to static cards)
+    (async function syncGitHubRepos() {
+      try {
+        const res = await fetch("https://api.github.com/users/Pradyum-io/repos?type=owner&sort=pushed&per_page=20");
+        if (!res.ok) return;
+        const repos = await res.json();
+        const byName = new Map();
+        for (const r of repos) {
+          if (r.private || r.archived || r.name.toLowerCase() === "bija") continue;
+          byName.set(r.name, r);
+        }
+        let synced = 0;
+        document.querySelectorAll("#repo-grid .card[data-repo]").forEach((card) => {
+          const r = byName.get(card.dataset.repo);
+          if (!r) return;
+          synced++;
+          const meta = card.querySelector(".meta");
+          const lang = (r.language || "web").toLowerCase();
+          const stars = r.stargazers_count || 0;
+          const updated = (r.pushed_at || "").slice(0, 10);
+          if (meta) {
+            meta.textContent = `${lang} · ★ ${stars} · ${updated}`;
+          }
+        });
+        if (synced > 0) {
+          const heading = document.getElementById("work-heading");
+          if (heading) heading.textContent = `// selected work · ${byName.size} public repos synced live`;
+        }
+      } catch (_) {
+        // Offline or rate-limited — static cards stay intact
+      }
+    })();
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
