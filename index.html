@@ -453,6 +453,7 @@
         <div class="term-head">
           <span>pradyum@box:~</span>
           <div class="chips">
+            <button class="chip" data-cmd="agent-loop" style="border-color: rgba(34,197,94,0.45); color: #86efac;">agent-loop</button>
             <button class="chip" data-cmd="whoami">whoami</button>
             <button class="chip" data-cmd="ls">ls</button>
             <button class="chip" data-cmd="stack">stack</button>
@@ -574,13 +575,40 @@
     const input = document.getElementById("term-input");
 
     const COMMANDS = {
-      help: "available: whoami, ls, stack, ethos, contact, clear",
+      help: "available: agent-loop, whoami, ls, stack, ethos, contact, clear",
       whoami: "pradyumna — builder focused on ai agents, autonomous workflows & clean systems.",
       ls: "agent-loop/   primecoreinfo/   aniket-portfolio/   avishkar-portfolio/   [stealth-agents/]",
       stack: "python · typescript · llms & tool-calling · automation · flutter · html/css/js · git & cli",
       ethos: "automate > repeat. ship fast, keep interfaces quiet, let agents do the heavy lifting.",
       contact: "email: pradyumnanimbalkar01@gmail.com  |  github: github.com/Pradyum-io",
     };
+
+    function appendLine(html) {
+      const el = document.createElement("div");
+      el.className = "term-line";
+      el.innerHTML = html;
+      body.appendChild(el);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    let simRunning = false;
+    function runAgentSim() {
+      if (simRunning) return;
+      simRunning = true;
+      const now = new Date().toISOString().slice(0, 19) + "Z";
+      const frames = [
+        `<span class="ok">&gt;_ agent-loop demo</span> <span style="color:#71717a">(bounded loop · max_steps=6 · 0 deps)</span>`,
+        `  [1] <span class="cmd">tool:utc_now({})</span> → <span class="ok">${now}</span> <span style="color:#71717a">(0.4ms)</span>`,
+        `  [1] <span class="cmd">tool:check_pipeline({"name": "lead-sync"})</span> → <span class="ok">{"status":"healthy","p95_ms":38}</span> <span style="color:#71717a">(0.6ms)</span>`,
+        `  [2] <span class="ok">done</span> — all systems green · 2 tools executed cleanly in 1.1ms`,
+      ];
+      frames.forEach((line, i) => {
+        setTimeout(() => {
+          appendLine(line);
+          if (i === frames.length - 1) simRunning = false;
+        }, i * 380);
+      });
+    }
 
     function run(raw) {
       const cmd = raw.trim().toLowerCase();
@@ -594,6 +622,11 @@
       echo.innerHTML = `<span class="ok">$</span> <span class="cmd"></span>`;
       echo.querySelector(".cmd").textContent = cmd;
       body.appendChild(echo);
+
+      if (cmd === "agent-loop" || cmd === "agent-loop demo") {
+        runAgentSim();
+        return;
+      }
 
       const out = document.createElement("div");
       out.className = "term-line";
